@@ -1,0 +1,40 @@
+﻿{
+    "advertisement": {
+        "minimumDelayBetweenInterstitial": 60,
+        "interstitial": {
+            "preloadOnStart": "game_over",
+            "placementFallback": "game_over",
+            "placements": [
+                {
+                    "id": "game_over"
+                }
+            ]
+        },
+        "rewarded": {
+            "preloadOnStart": "extra_life",
+            "placementFallback": "extra_life",
+            "placements": [
+                {
+                    "id": "extra_life"
+                }
+            ]
+        },
+        "banner": {
+            "placementFallback": "main_menu",
+            "placements": [
+                {
+                    "id": "main_menu"
+                }
+            ]
+        }
+    },
+    "social": {
+        "shares": [
+            {
+                "id": "share",
+                "text": "Заходи поиграть!",
+                "url": "https://vk.ru/app55006759"
+            }
+        ]
+    }
+}
