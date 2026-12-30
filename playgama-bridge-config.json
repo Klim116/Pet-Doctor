@@ -1,6 +1,7 @@
 ﻿{
     "advertisement": {
-        "minimumDelayBetweenInterstitial": 60,
+        "minimumDelayBetweenInterstitial": 0,
+        "initialInterstitialDelay": 0,
         "interstitial": {
             "preloadOnStart": "game_over",
             "placementFallback": "game_over",
