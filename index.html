@@ -27,6 +27,49 @@
     </head>
     <body>
         <canvas id="canvas" class="fullscreen-canvas"></canvas>
+        <script>
+            // Приостановка звука при скрытии страницы (выключение экрана на мобильном, сворачивание вкладки).
+            // Unity WebGL сам обрабатывает statechange аудиоконтекста: ставит звуки на паузу при suspend и возобновляет при resume.
+            (function () {
+                var NativeAudioContext = window.AudioContext || window.webkitAudioContext;
+                var contexts = [];
+
+                if (NativeAudioContext) {
+                    function WrappedAudioContext() {
+                        var ctx = new NativeAudioContext(...arguments);
+                        contexts.push(ctx);
+                        return ctx;
+                    }
+                    WrappedAudioContext.prototype = NativeAudioContext.prototype;
+                    Object.setPrototypeOf(WrappedAudioContext, NativeAudioContext);
+                    window.AudioContext = WrappedAudioContext;
+                    if (window.webkitAudioContext) {
+                        window.webkitAudioContext = WrappedAudioContext;
+                    }
+                }
+
+                function setAudioSuspended(suspended) {
+                    for (var i = 0; i < contexts.length; i++) {
+                        try {
+                            var ctx = contexts[i];
+                            if (suspended) {
+                                if (ctx.state === 'running') ctx.suspend();
+                            } else if (ctx.state === 'suspended') {
+                                ctx.resume().catch(function () {});
+                            }
+                        } catch (e) {}
+                    }
+                }
+
+                document.addEventListener('visibilitychange', function () {
+                    setAudioSuspended(document.hidden);
+                });
+                window.addEventListener('pagehide', function () { setAudioSuspended(true); });
+                window.addEventListener('pageshow', function () {
+                    if (!document.hidden) setAudioSuspended(false);
+                });
+            })();
+        </script>
         <script src="./playgama-bridge-unity.js"></script>
     </body>
 </html>
